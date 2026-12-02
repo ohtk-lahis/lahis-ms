@@ -12,6 +12,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { useTranslation } from "react-i18next";
 import { currentExcelEndpoint } from "components/excel/filter";
 import i18n from "i18n";
+import { toLocalIsoDate } from "lib/utils";
 
 /**
  * LAHIS site-specific FAO summarized table export.
@@ -39,6 +40,12 @@ const LahisSummarizedTable: React.FC = () => {
       method="GET"
       action={url}
     >
+      <input
+        type="hidden"
+        name="fromDay"
+        value={toLocalIsoDate(fromDate) || ""}
+      />
+      <input type="hidden" name="toDay" value={toLocalIsoDate(toDate) || ""} />
       <input
         type="hidden"
         name="fromDate"
